@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategic Insights | Meghana Foods</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">Meghana Foods</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="mining.html">Text Mining</a></li>
+      <li><a href="insights.html" class="active">Strategic Insights</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="page-header reveal">
+        <h1>Strategic Insights & Recommendations</h1>
+        <p>High-level takeaways dynamically derived from your Google Sheet data.</p>
+      </div>
+
+      <!-- Dynamic Insights Container -->
+      <div class="grid-2 reveal" id="insights-container">
+        <p style="color: var(--text-muted);">Loading recommendations...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

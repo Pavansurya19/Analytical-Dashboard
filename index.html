@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meghana Foods | Customer Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">Meghana Foods</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="mining.html">Text Mining</a></li>
+      <li><a href="insights.html">Strategic Insights</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <section class="hero">
+      <h1>Customer Intelligence</h1>
+      <p>Real-time sentiment analysis and actionable insights across all Meghana Foods outlets.</p>
+      <a href="dashboard.html" class="btn btn-primary">View Dashboard</a>
+    </section>
+
+    <section class="container">
+      <div class="grid-3 reveal">
+        <div class="card kpi-card">
+          <div class="kpi-title">Total Reviews Analyzed</div>
+          <div class="kpi-value" id="home-total">Loading...</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-title">Positive Sentiment</div>
+          <div class="kpi-value" id="home-pos" style="color: var(--green);">Loading...</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-title">Average Rating</div>
+          <div class="kpi-value" id="home-rating" style="color: var(--accent);">Loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="page-header reveal">
+        <h1>The Platform</h1>
+        <p>Everything the management team needs to make data-driven decisions.</p>
+      </div>
+      
+      <div class="grid-3 reveal">
+        <div class="card">
+          <h3 style="margin-bottom: 16px; font-size: 1.5rem;">Analytics Dashboard</h3>
+          <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">Interactive charts showing review volume, sentiment splits, and branch performance.</p>
+          <a href="dashboard.html" class="btn btn-primary">Open Dashboard</a>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 16px; font-size: 1.5rem;">Interactive Text Mining</h3>
+          <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">Click on words in our dynamic word clouds to instantly read the reviews associated with them.</p>
+          <a href="mining.html" class="btn btn-primary">Explore Mining</a>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 16px; font-size: 1.5rem;">Strategic Insights</h3>
+          <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">High-level actionable recommendations dynamically generated from our review data.</p>
+          <a href="insights.html" class="btn btn-primary">View Insights</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h3>Meghana Foods</h3>
+          <p>Authentic Hyderabad-style Biryani.</p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="dashboard.html">Analytics Dashboard</a>
+          <a href="mining.html">Text Mining</a>
+          <a href="insights.html">Strategic Insights</a>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2024 Meghana Foods.</div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

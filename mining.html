@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Mining | Meghana Foods</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">Meghana Foods</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="mining.html" class="active">Text Mining</a></li>
+      <li><a href="insights.html">Strategic Insights</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="page-header reveal">
+        <h1>Interactive Word Clouds</h1>
+        <p>Filter by branch and time, then click any word to read the exact reviews that mention it.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar reveal">
+        <div class="filter-group">
+          <label>Filter by Branch</label>
+          <select id="mine-branch">
+            <option value="All">All Branches</option>
+            <option value="Jayanagar">Jayanagar</option>
+            <option value="Koramangala">Koramangala</option>
+            <option value="Indiranagar">Indiranagar</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Filter by Time</label>
+          <select id="mine-time">
+            <option value="All">All Time</option>
+            <option value="recent">Recent (2024-Present)</option>
+            <option value="old">Older (2018-2023)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal">
+        <!-- Positive Cloud -->
+        <div class="card">
+          <h3 class="chart-title" style="color: var(--green);">Positive Word Cloud</h3>
+          <div id="pos-cloud" class="wordcloud-container"></div>
+        </div>
+        <!-- Negative Cloud -->
+        <div class="card">
+          <h3 class="chart-title" style="color: var(--red);">Negative Word Cloud</h3>
+          <div id="neg-cloud" class="wordcloud-container"></div>
+        </div>
+      </div>
+
+      <!-- Top Problems Section -->
+      <div class="card reveal" style="margin-top: 40px;">
+        <h3 class="chart-title">Most Repeating Phrases (Top Problems)</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">These are the most frequent two-word combinations in negative reviews based on your filters.</p>
+        <div id="top-problems-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for showing reviews when word is clicked -->
+  <div id="review-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000; justify-content: center; align-items: center;">
+    <div style="background: #fff; width: 90%; max-width: 600px; max-height: 80vh; border-radius: 12px; padding: 24px; overflow-y: auto; position: relative;">
+      <button onclick="document.getElementById('review-modal').style.display='none'" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+      <h2 id="modal-title" class="serif" style="margin-bottom: 20px;">Reviews</h2>
+      <div id="modal-review-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
