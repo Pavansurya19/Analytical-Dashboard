@@ -1,5 +1,5 @@
 /* ============================================================
-   MEGHANA FOODS — SCRIPT.JS (V5 - Final, Full Dynamic)
+   MEGHANA FOODS — SCRIPT.JS (V6 - Clean Word Clouds)
    ============================================================ */
 
 // 1. CUSTOM CURSOR
@@ -38,7 +38,7 @@ function initScrollReveal() {
 }
 
 // 3. DATA FETCHING
-const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRKs4I2b6HcPBYlBhYGGe2-YHeN5CTRwa72xsR3_v5Y0o0u7T_a4OENso4lhsyy0PfYZJ5EW1w46Amk/pub?gid=670993403&single=true&output=csv';
+const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4EcDOZXtklGKtJ5HJYQDxpjLJRffVwZEFvqkMoyihYtaAK9tPWQ25X9uMunhKWEaO4oqe8DZMdV9A/pub?gid=341667772&single=true&output=csv';
 let allReviews = [];
 let charts = {};
 
@@ -234,14 +234,29 @@ function renderWordClouds() {
   renderTopProblems(filtered.filter(r => r.sentiment_label === 'Negative'));
 }
 
+// UPDATED: Advanced Stop-Word Filtering
 function extractWords(reviews) {
-  const stopwords = ['the','and','a','to','of','in','i','is','it','for','on','was','with','this','but','my','they','had','have','were','very','not','food','biryani','chicken'];
+  const stopwords = [
+    // Grammar & Pronouns
+    'the','and','a','to','of','in','i','is','it','for','on','was','with','this','but','my','they','had','have','were','very','not',
+    'that','their','here','also','just','like','even','because','what','when','where','which','who','how','there','about','would',
+    'could','should','will','can','are','our','your','out','up','all','more','some','any','one','two','don','did','does','doing',
+    'go','went','say','said','us','we','you','he','she','its','his','her','him','them','from','good','get','got','place','restaurant',
+    // Brand & Dish names (we want to see the PROBLEM, not the dish name)
+    'food','biryani','biriyani','briyani','chicken','paneer','meghana','meghna','veg','non','rice','ordered','order','also','service','time',
+    // Common positive filler words (to clean up the positive cloud)
+    'best','great','amazing','must','try','visit','love','awesome','friendly'
+  ];
+  
   const freq = {};
   reviews.forEach(r => {
     r.review_text.toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).forEach(w => {
-      if(w.length > 3 && !stopwords.includes(w)) freq[w] = (freq[w] || 0) + 1;
+      if(w.length > 3 && !stopwords.includes(w)) {
+        freq[w] = (freq[w] || 0) + 1;
+      }
     });
   });
+  
   return Object.entries(freq).sort((a,b) => b[1]-a[1]).slice(0, 30);
 }
 
